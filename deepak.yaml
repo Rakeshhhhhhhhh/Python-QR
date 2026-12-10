@@ -14,8 +14,8 @@ spec:
       labels:
         app: dev-python
     spec:
-      nodeSelector:
-        "apitype": model
+      #
+     #  
       containers:
       - name: dev-python
         image: skillit.azurecr.io/bobby_python:latest
