@@ -1,23 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: rakeshu
+  name: CICD-rakeshu
   annotations:
     seccomp.security.alpha.kubernetes.io/pod: "runtime/default"
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: rakeshu
+      app: CICD-rakeshu
   template:
     metadata:
       labels:
-        app: rakeshu
+        app: CICD-rakeshu
     spec:
     #  nodeSelector:
     #    "apitype": model
       containers:
-      - name: rakeshu
+      - name: CICD-rakeshu
         image: skillitacr20261109.azurecr.io/dev_python-qr:latest
         imagePullPolicy: Always
         securityContext:
@@ -42,10 +42,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: rakeshu
+  name: CICD-rakeshu
 spec:
   type: ClusterIP
   ports:
   - port: 5000
   selector:
-    app: rakeshu
+    app: CICD-rakeshu
