@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rakeshu
+  annotations:
+    seccomp.security.alpha.kubernetes.io/pod: "runtime/default"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rakeshu
+  template:
+    metadata:
+      labels:
+        app: rakeshu
+    spec:
+    #  nodeSelector:
+    #    "apitype": model
+      containers:
+      - name: rakeshu
+        image: skillitacr20261109.azurecr.io/dev_python-qr:latest
+        imagePullPolicy: Always
+        securityContext:
+          capabilities:
+            drop:
+              - NET_RAW
+              - ALL
+        readinessProbe:
+          tcpSocket:
+            port: 5000
+          initialDelaySeconds: 50
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 250m
+            memory: 512Mi
+        ports:
+        - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rakeshu
+spec:
+  type: ClusterIP
+  ports:
+  - port: 5000
+  selector:
+    app: rakeshu
